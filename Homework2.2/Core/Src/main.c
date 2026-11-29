@@ -252,7 +252,7 @@ static void MX_TIM2_Init(void)
   htim2.Instance = TIM2;
   htim2.Init.Prescaler = 71;
   htim2.Init.CounterMode = TIM_COUNTERMODE_UP;
-  htim2.Init.Period = 1999;
+  htim2.Init.Period = 19999;
   htim2.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
   htim2.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
   if (HAL_TIM_Base_Init(&htim2) != HAL_OK)
@@ -408,7 +408,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef*htim)
 			   servo_dir = 1;
 		   }			
 	   }
-	   uint16_t servo_ccr = 600+(uint32_t)servo_angle*1800/180;
+	   uint16_t servo_ccr = 500+(uint32_t)servo_angle*2000/180;
 	   __HAL_TIM_SET_COMPARE(&htim2,TIM_CHANNEL_2,servo_ccr);		
    }
 }			
